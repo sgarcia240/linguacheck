@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.diff-container table.diff-wrapper {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+/* Ocultamos las columnas de signos (+ / -) de la tabla si aparecen */
+.diff-container table.diff-wrapper td:first-child:not(:last-child) {
+    display: none;
+}
+
+.diff-container table.diff-wrapper td {
+    padding: 0;
+    border: none;
+    white-space: pre-wrap;
+    background: transparent !important;
+}
+
+.diff-container del {
+    background-color: #fee2e2;
+    color: #991b1b;
+    text-decoration: line-through;
+    padding: 1px 4px;
+    border-radius: 4px;
+    margin-right: 2px;
+}
+
+.diff-container ins {
+    background-color: #dcfce7;
+    color: #166534;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 1px 4px;
+    border-radius: 4px;
+}
