@@ -10,7 +10,7 @@
                         <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full {{ $post->language === 'en' ? 'bg-blue-50 text-blue-700 border border-blue-200' : 'bg-amber-50 text-amber-700 border border-amber-200' }}">
                             {{ $post->language === 'en' ? '🇬🇧 Inglés' : '🇪🇸 Español' }}
                         </span>
-                        <span class="text-xs text-gray-500">Por <strong>{{ $post->user->name }}</strong> · {{ $post->created_at->diffForHumans() }}</span>
+                       <span class="text-xs text-gray-500">Por <strong>{{ $post->user?->name ?? 'Usuario eliminado' }}</strong> · {{ $post->created_at->diffForHumans() }}</span>
                     </div>
                     <h2 class="font-bold text-xl text-gray-900 mt-1">
                         {{ $post->title }}
@@ -149,10 +149,10 @@
             @forelse($post->corrections as $correction)
                 <div class="p-6 bg-white shadow-sm rounded-2xl border border-gray-200">
                     <div class="flex items-center gap-2 text-xs text-gray-500 mb-4">
-                        <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center uppercase">
-                            {{ substr($correction->user->name, 0, 1) }}
+                        <div class="w-6 h-6 rounded-full {{ $correction->user ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-200 text-gray-500' }} font-bold flex items-center justify-center uppercase">
+                            {{ $correction->user ? substr($correction->user->name, 0, 1) : '?' }}
                         </div>
-                        <span>Corregido por <strong>{{ $correction->user->name }}</strong> · {{ $correction->created_at->diffForHumans() }}</span>
+                        <span>Corregido por <strong>{{ $correction->user?->name ?? 'Usuario eliminado' }}</strong> · {{ $correction->created_at->diffForHumans() }}</span>
                     </div>
 
                     <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 diff-container">

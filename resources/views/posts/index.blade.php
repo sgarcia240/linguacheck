@@ -99,10 +99,10 @@
 
                     <div class="mt-5 pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
                         <div class="flex items-center gap-2 text-xs text-gray-500">
-                            <div class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center uppercase">
-                                {{ substr($post->user->name, 0, 1) }}
+                            <div class="w-6 h-6 rounded-full {{ $post->user ? 'bg-indigo-100 text-indigo-700' : 'bg-gray-200 text-gray-500' }} font-bold flex items-center justify-center uppercase">
+                                {{ $post->user ? substr($post->user->name, 0, 1) : '?' }}
                             </div>
-                            <span>Escrito por <strong>{{ $post->user->name }}</strong> · {{ $post->created_at->diffForHumans() }}</span>
+                            <span>Escrito por <strong>{{ $post->user?->name ?? 'Usuario eliminado' }}</strong> · {{ $post->created_at->diffForHumans() }}</span>
                         </div>
 
                         <!-- Botón visual que indica la acción dentro del post -->

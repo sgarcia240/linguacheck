@@ -9,13 +9,35 @@ use Illuminate\Validation\Rules;
 
 class UserController extends Controller
 {
+    private function authorizeAdmin(): void
+    {
+        if (auth()->user()->email !== 'sgarcia240@gmail.com') {
+            abort(403, 'Solo el administrador puede gestionar usuarios.');
+        }
+    }
+
+    public function index()
+    {
+        $this->authorizeAdmin();
+
+        $users = User::withCount(['posts', 'corrections'])
+            ->latest()
+            ->paginate(10);
+
+        return view('users.index', compact('users'));
+    }
+
     public function create()
     {
+        $this->authorizeAdmin();
+
         return view('users.create');
     }
 
     public function store(Request $request)
     {
+        $this->authorizeAdmin();
+
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:191', 'unique:'.User::class],
@@ -29,7 +51,25 @@ class UserController extends Controller
         ]);
 
         return redirect()
-            ->route('posts.index')
+            ->route('users.index')
             ->with('success', '¡Usuario "' . $request->name . '" creado correctamente!');
+    }
+
+    public function destroy(User $user)
+    {
+        $this->authorizeAdmin();
+
+        if ($user->id === auth()->id()) {
+            return redirect()
+                ->route('users.index')
+                ->with('error', 'No puedes eliminar tu propia cuenta de administrador.');
+        }
+
+        $userName = $user->name;
+        $user->delete();
+
+        return redirect()
+            ->route('users.index')
+            ->with('success', 'El usuario "' . $userName . '" se ha eliminado. Sus textos y correcciones se han conservado.');
     }
 }

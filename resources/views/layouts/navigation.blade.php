@@ -26,10 +26,10 @@
                     </a>
                     <!-- Nuevo botón en el menú superior -->
                      @if(auth()->user()->email === 'sgarcia240@gmail.com')
-                    <a href="{{ route('users.create') }}"
-                        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition {{ request()->routeIs('users.create') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
-                        Crear usuario
+                    <a href="{{ route('users.index') }}"
+                        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition {{ request()->routeIs('users.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        Usuarios
                     </a>
                     @endif
                     
@@ -87,7 +87,7 @@
             👤 Mis textos
         </a>
         @if(auth()->user()->email === 'sgarcia240@gmail.com')
-       <a href="{{ route('users.create') }}" class="block px-3 py-2 rounded-xl text-base font-medium text-gray-700">➕ Crear usuario</a>
+       <a href="{{ route('users.index') }}" class="block px-3 py-2 rounded-xl text-base font-medium text-gray-700">➕ Crear usuario</a>
        @endif
         <div class="pt-3 mt-3 border-t border-gray-100">
             <a href="{{ route('profile.edit') }}" class="block px-3 py-2 text-sm text-gray-600">⚙️ Mi perfil</a>

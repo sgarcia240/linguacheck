@@ -16,7 +16,8 @@ Route::middleware('auth')->group(function () {
     // Rutas internas para crear usuarios
     Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
     Route::post('/users', [UserController::class, 'store'])->name('users.store');
-
+// Gestión de usuarios (solo administrador)
+    Route::resource('users', UserController::class)->only(['index', 'create', 'store', 'destroy']);
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
