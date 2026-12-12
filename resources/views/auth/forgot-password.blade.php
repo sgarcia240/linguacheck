@@ -12,9 +12,11 @@
             </div>
 
             @if (session('status'))
-                <div class="mb-4 p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs font-medium">
-                    {{ session('status') }}
-                </div>
+            <div class="mb-4 p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs font-medium">
+                {{ session('status') === 'We have emailed your password reset link.' 
+                    ? 'Te hemos enviado por correo electrónico el enlace para restablecer tu contraseña.' 
+                    : session('status') }}
+            </div>
             @endif
 
             <form method="POST" action="{{ route('password.email') }}" class="space-y-5">
