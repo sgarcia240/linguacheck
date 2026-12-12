@@ -33,6 +33,11 @@ class AppServiceProvider extends ServiceProvider
         ->action('Restablecer contraseña', $url)
         ->line('Este enlace caducará en 60 minutos.')
         ->salutation('Un saludo, el equipo de LinguaCheck');
-});
+    });
+    Mail::extend('brevo', function (array $config = []) {
+                return (new BrevoTransportFactory())->create(
+                    new Dsn('brevo+api', 'default', config('services.brevo.key'))
+                );
+            });
     }
 }
