@@ -62,7 +62,7 @@ class User extends Authenticatable
             public function build()
             {
                 return $this->subject($this->mailMessage->subject)
-                    ->html($this->mailMessage->render());
+                    ->html((string) $this->mailMessage->render());
             }
         }
     );
