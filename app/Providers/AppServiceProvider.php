@@ -20,5 +20,19 @@ class AppServiceProvider extends ServiceProvider
         if ($this->app->environment('production')) {
             URL::forceScheme('https');
         }
+        \Illuminate\Auth\Notifications\ResetPassword::toMailUsing(function (object $notifiable, string $token) {
+    $url = url(route('password.reset', [
+        'token' => $token,
+        'email' => $notifiable->getEmailForPasswordReset(),
+    ], false));
+
+    return (new \Illuminate\Notifications\Messages\MailMessage)
+        ->subject('Recuperar contraseña - LinguaCheck')
+        ->greeting('¡Hola, ' . $notifiable->name . '!')
+        ->line('Recibes este correo porque se solicitó restablecer la contraseña de tu cuenta.')
+        ->action('Restablecer contraseña', $url)
+        ->line('Este enlace caducará en 60 minutos.')
+        ->salutation('Un saludo, el equipo de LinguaCheck');
+});
     }
 }
